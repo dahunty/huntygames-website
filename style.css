@@ -26,7 +26,8 @@ h3{font-size:20px;color:var(--acc)}
 .btn{display:inline-block;font-family:"Barlow",system-ui;font-weight:800;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;padding:13px 22px;border-radius:10px;background:var(--acc);color:#1b1a0e;border:2px solid var(--acc)}
 .btn.ghost{background:none;color:var(--tx);border-color:var(--line)}
 .btn:hover{filter:brightness(1.08)}
-.phones{display:flex;gap:14px;justify-content:center}
+img{max-width:100%;height:auto}
+.phones{display:flex;align-items:flex-start;gap:14px;justify-content:center}
 .phones img{width:46%;max-width:230px;border-radius:22px;border:6px solid #0b0d08;box-shadow:0 20px 50px rgba(0,0,0,.55)}
 .phones img:nth-child(2){margin-top:46px}
 section{padding:60px 0;border-top:1px solid var(--line)}
