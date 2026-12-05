@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Airsoft Kommando Admin</title>
+<style>
+  :root { --bg:#14171a; --card:#1e2328; --line:#323a42; --text:#e8ecef; --muted:#93a0ab; --signal:#9bd14b; --amber:#ffb020; --danger:#ff5b5b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  header { padding:14px 16px; border-bottom:1px solid var(--line); display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0; flex:1; }
+  main { max-width:960px; margin:0 auto; padding:16px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; }
+  h2 { margin:0 0 4px; font-size:17px; }
+  p.hint { color:var(--muted); margin:0 0 12px; font-size:13px; }
+  label { display:block; font-size:13px; color:var(--muted); margin:8px 0 4px; }
+  input, select, textarea { width:100%; padding:8px 10px; background:#0f1215; color:var(--text); border:1px solid var(--line); border-radius:8px; font:inherit; }
+  input[type=checkbox] { width:auto; }
+  .row { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; }
+  button { background:var(--signal); color:#111; border:0; border-radius:8px; padding:8px 14px; font-weight:700; cursor:pointer; margin-top:10px; }
+  button.ghost { background:transparent; color:var(--text); border:1px solid var(--line); }
+  button.danger { background:transparent; color:var(--danger); border:1px solid var(--danger); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  .tablewrap { overflow-x:auto; }
+  .msg { min-height:20px; color:var(--amber); font-size:13px; margin-top:8px; }
+  .hidden { display:none; }
+  code { color:var(--signal); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Airsoft Kommando · Admin-Panel</h1>
+  <span id="who" class="hint"></span>
+  <button id="logout" class="ghost hidden" type="button">Abmelden</button>
+</header>
+<main>
+  <section id="login">
+    <h2>Anmelden</h2>
+    <p class="hint">Nur Konten mit Admin-Freigabe (<code>npm run admin -- admin:grant --email …</code>).</p>
+    <form id="loginForm">
+      <label for="email">E-Mail</label><input id="email" type="email" autocomplete="username" required>
+      <label for="pw">Passwort</label><input id="pw" type="password" autocomplete="current-password" required>
+      <button type="submit">Anmelden</button>
+    </form>
+    <div class="msg" id="loginMsg"></div>
+  </section>
+
+  <div id="panel" class="hidden">
+    <section>
+      <h2>Werbeplätze</h2>
+      <p class="hint">Werbung sehen nur Nutzer ohne Pro. „Automatisch“ zeigt eine passende Partner-Anzeige, sonst AdMob. Ohne eigene Anzeigenblock-ID nutzt die App Googles Test-Anzeigen.</p>
+      <div class="row">
+        <div><label for="mode_team_hub">Trupp-Übersicht unten</label>
+          <select id="mode_team_hub"><option value="auto">Automatisch</option><option value="partner">Nur Partner</option><option value="admob">Nur AdMob</option><option value="off">Aus</option></select></div>
+        <div><label for="mode_forum">Forum oben</label>
+          <select id="mode_forum"><option value="auto">Automatisch</option><option value="partner">Nur Partner</option><option value="admob">Nur AdMob</option><option value="off">Aus</option></select></div>
+      </div>
+      <div class="row">
+        <div><label for="unit_team_hub_android">AdMob-ID Trupp (Android)</label><input id="unit_team_hub_android" placeholder="ca-app-pub-…/…"></div>
+        <div><label for="unit_team_hub_ios">AdMob-ID Trupp (iOS)</label><input id="unit_team_hub_ios" placeholder="ca-app-pub-…/…"></div>
+        <div><label for="unit_forum_android">AdMob-ID Forum (Android)</label><input id="unit_forum_android" placeholder="ca-app-pub-…/…"></div>
+        <div><label for="unit_forum_ios">AdMob-ID Forum (iOS)</label><input id="unit_forum_ios" placeholder="ca-app-pub-…/…"></div>
+      </div>
+      <button id="saveSlots" type="button">Werbeplätze speichern</button>
+      <div class="msg" id="slotsMsg"></div>
+    </section>
+
+    <section>
+      <h2>Partner-Anzeigen</h2>
+      <p class="hint">Bilder (1200 × 300 px) auf huntygames.de ablegen und hier verlinken. Logos nur mit Freigabe des Partners.</p>
+      <div class="tablewrap"><table id="adsTable"><thead><tr><th>Partner</th><th>Plätze</th><th>Länder</th><th>Prio</th><th>Aktiv</th><th>Klicks</th><th></th></tr></thead><tbody></tbody></table></div>
+      <form id="adForm">
+        <input type="hidden" id="adId">
+        <div class="row">
+          <div><label for="adName">Name</label><input id="adName" required maxlength="60"></div>
+          <div><label for="adTagline">Slogan</label><input id="adTagline" maxlength="120"></div>
+        </div>
+        <div class="row">
+          <div><label for="adImage">Bild-URL (https)</label><input id="adImage" type="url"></div>
+          <div><label for="adLink">Ziel-Link (https)</label><input id="adLink" type="url"></div>
+        </div>
+        <div class="row">
+          <div><label>Plätze</label>
+            <label><input type="checkbox" id="plTeam" checked> Trupp-Übersicht</label>
+            <label><input type="checkbox" id="plForum" checked> Forum</label></div>
+          <div><label for="adCountries">Länder (z. B. DE, AT, NL; leer = weltweit)</label><input id="adCountries"></div>
+          <div><label for="adPrio">Priorität</label><input id="adPrio" type="number" value="1" step="1"></div>
+          <div><label><input type="checkbox" id="adActive" checked> Aktiv</label></div>
+        </div>
+        <button type="submit">Anzeige speichern</button>
+        <button type="button" class="ghost" id="adReset">Neu</button>
+      </form>
+      <div class="msg" id="adMsg"></div>
+    </section>
+
+    <section>
+      <h2>Promo-Codes</h2>
+      <div class="tablewrap"><table id="codesTable"><thead><tr><th>Code</th><th>Produkt</th><th>Genutzt</th><th>Gültig bis</th><th>Notiz</th><th></th></tr></thead><tbody></tbody></table></div>
+      <form id="codeForm">
+        <div class="row">
+          <div><label for="codeName">Code (leer = zufällig)</label><input id="codeName" maxlength="32"></div>
+          <div><label for="codeProduct">Produkt</label><select id="codeProduct"><option value="spieler_pro">Spieler-Pro</option><option value="team_pro">Team-Pro</option></select></div>
+          <div><label for="codeUses">Einlösungen</label><input id="codeUses" type="number" min="1" value="1" step="1"></div>
+          <div><label for="codeDays">Tage gültig (leer = unbegrenzt)</label><input id="codeDays" type="number" min="1" step="1"></div>
+        </div>
+        <label for="codeNote">Notiz</label><input id="codeNote" maxlength="80">
+        <button type="submit">Code anlegen</button>
+      </form>
+      <div class="msg" id="codeMsg"></div>
+    </section>
+
+    <section>
+      <h2>Meldungen aus dem Forum</h2>
+      <p class="hint">„Inhalt löschen“ entfernt das Thema oder die Antwort. „Erledigt“ entfernt nur die Meldung.</p>
+      <div class="tablewrap"><table id="reportsTable"><thead><tr><th>Datum</th><th>Grund</th><th>Inhalt</th><th></th></tr></thead><tbody></tbody></table></div>
+      <div class="msg" id="reportMsg"></div>
+    </section>
+  </div>
+</main>
+
+<script type="module">
+// Web-Konfiguration aus der Firebase-Konsole (Projekteinstellungen → Meine Apps → Web-App).
+// Diese Werte sind nicht geheim, der Schutz kommt aus firestore.rules.
+const firebaseConfig = {
+  apiKey: 'AIzaSyC2P_amcLnQheZTqH2yGM1T8bOlD-CvlFI',
+  authDomain: 'airsoft-kommando.firebaseapp.com',
+  projectId: 'airsoft-kommando',
+  appId: '1:549391895792:web:764f5b1ebe4924dcaa4635',
+};
+
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, connectAuthEmulator } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+import {
+  getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, query, orderBy, where,
+  getCountFromServer, serverTimestamp, Timestamp, writeBatch, increment, connectFirestoreEmulator,
+} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+
+const $ = (id) => document.getElementById(id);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+// Lokaler Test gegen den Emulator: index.html?emulator auf localhost öffnen.
+if (location.hostname === 'localhost' && new URLSearchParams(location.search).has('emulator')) {
+  connectAuthEmulator(auth, 'http://127.0.0.1:6099', { disableWarnings: true });
+  connectFirestoreEmulator(db, '127.0.0.1', 6088);
+}
+const say = (id, text) => { $(id).textContent = text; };
+const fail = (id) => (e) => say(id, `Fehler: ${e.code || e.message}`);
+
+function cell(tr, text) { const td = document.createElement('td'); td.textContent = text ?? ''; tr.appendChild(td); return td; }
+function btn(td, label, cls, onClick) { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (cls) b.className = cls; b.style.marginTop = '0'; b.style.marginRight = '6px'; b.onclick = onClick; td.appendChild(b); }
+const fmtDate = (ts) => (ts && ts.toDate ? ts.toDate().toLocaleDateString('de-DE') : '–');
+const httpsOrEmpty = (v) => (v.trim().startsWith('https://') ? v.trim() : '');
+
+$('loginForm').onsubmit = (e) => {
+  e.preventDefault();
+  say('loginMsg', 'Anmeldung läuft …');
+  signInWithEmailAndPassword(auth, $('email').value.trim(), $('pw').value).catch(fail('loginMsg'));
+};
+$('logout').onclick = () => signOut(auth);
+
+onAuthStateChanged(auth, async (user) => {
+  $('panel').classList.add('hidden');
+  $('logout').classList.toggle('hidden', !user);
+  $('login').classList.toggle('hidden', !!user);
+  say('who', user ? user.email : '');
+  if (!user) return;
+  const token = await user.getIdTokenResult(true);
+  if (token.claims.admin !== true) {
+    $('login').classList.remove('hidden');
+    say('loginMsg', 'Dieses Konto hat keine Admin-Freigabe.');
+    return;
+  }
+  $('panel').classList.remove('hidden');
+  loadSlots(); loadAds(); loadCodes(); loadReports();
+});
+
+// ---------------------------------------------------------------- Werbeplätze
+const SLOTS = ['team_hub', 'forum'];
+async function loadSlots() {
+  const snap = await getDoc(doc(db, 'config/ads')).catch(fail('slotsMsg'));
+  const d = (snap && snap.data()) || {};
+  for (const s of SLOTS) {
+    $(`mode_${s}`).value = (d.slots && d.slots[s]) || 'auto';
+    $(`unit_${s}_android`).value = (d.admobUnits && d.admobUnits[s] && d.admobUnits[s].android) || '';
+    $(`unit_${s}_ios`).value = (d.admobUnits && d.admobUnits[s] && d.admobUnits[s].ios) || '';
+  }
+}
+$('saveSlots').onclick = async () => {
+  const slots = {}; const admobUnits = {};
+  for (const s of SLOTS) {
+    slots[s] = $(`mode_${s}`).value;
+    admobUnits[s] = { android: $(`unit_${s}_android`).value.trim(), ios: $(`unit_${s}_ios`).value.trim() };
+    for (const v of Object.values(admobUnits[s])) {
+      if (v && !v.startsWith('ca-app-pub-')) return say('slotsMsg', 'AdMob-IDs beginnen mit ca-app-pub-.');
+    }
+  }
+  await setDoc(doc(db, 'config/ads'), { slots, admobUnits, updatedAt: serverTimestamp() }).then(() => say('slotsMsg', 'Gespeichert.'), fail('slotsMsg'));
+};
+
+// ---------------------------------------------------------------- Partner
+let adsCache = {};
+async function loadAds() {
+  const body = $('adsTable').querySelector('tbody'); body.textContent = '';
+  const snap = await getDocs(collection(db, 'ads')).catch(fail('adMsg'));
+  if (!snap) return;
+  adsCache = {};
+  for (const d of snap.docs) {
+    const a = d.data(); adsCache[d.id] = a;
+    const tr = document.createElement('tr');
+    cell(tr, a.name); cell(tr, (a.placements || []).join(', ')); cell(tr, (a.countries || []).join(', ') || 'alle');
+    cell(tr, a.priority); cell(tr, a.active ? 'ja' : 'nein');
+    const clicks = cell(tr, '…');
+    getCountFromServer(query(collection(db, 'adClicks'), where('adId', '==', d.id)))
+      .then((c) => { clicks.textContent = c.data().count; }, () => { clicks.textContent = '?'; });
+    const td = cell(tr, '');
+    btn(td, 'Bearbeiten', 'ghost', () => editAd(d.id));
+    btn(td, 'Löschen', 'danger', async () => { if (confirm(`${a.name} löschen?`)) { await deleteDoc(doc(db, 'ads', d.id)).catch(fail('adMsg')); loadAds(); } });
+    body.appendChild(tr);
+  }
+}
+function editAd(id) {
+  const a = adsCache[id] || {};
+  $('adId').value = id || ''; $('adName').value = a.name || ''; $('adTagline').value = a.tagline || '';
+  $('adImage').value = a.imageUrl || ''; $('adLink').value = a.linkUrl || '';
+  $('plTeam').checked = !id || (a.placements || []).includes('team_hub');
+  $('plForum').checked = !id || (a.placements || []).includes('forum_top');
+  $('adCountries').value = (a.countries || []).join(', '); $('adPrio').value = a.priority ?? 1; $('adActive').checked = a.active ?? true;
+}
+$('adReset').onclick = () => editAd('');
+$('adForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const placements = [];
+  if ($('plTeam').checked) placements.push('team_hub');
+  if ($('plForum').checked) placements.push('forum_top');
+  const data = {
+    name: $('adName').value.trim(), tagline: $('adTagline').value.trim(),
+    imageUrl: httpsOrEmpty($('adImage').value), linkUrl: httpsOrEmpty($('adLink').value),
+    placements,
+    countries: $('adCountries').value.split(',').map((c) => c.trim().toUpperCase()).filter((c) => /^[A-Z]{2}$/.test(c)),
+    priority: parseInt($('adPrio').value, 10) || 0, active: $('adActive').checked, updatedAt: serverTimestamp(),
+  };
+  const id = $('adId').value || doc(collection(db, 'ads')).id;
+  await setDoc(doc(db, 'ads', id), data).then(() => { say('adMsg', 'Gespeichert.'); editAd(''); loadAds(); }, fail('adMsg'));
+};
+
+// ---------------------------------------------------------------- Codes
+async function loadCodes() {
+  const body = $('codesTable').querySelector('tbody'); body.textContent = '';
+  const snap = await getDocs(query(collection(db, 'promoCodes'), orderBy('createdAt', 'desc'))).catch(fail('codeMsg'));
+  if (!snap) return;
+  for (const d of snap.docs) {
+    const c = d.data(); const tr = document.createElement('tr');
+    cell(tr, d.id); cell(tr, c.product === 'team_pro' ? 'Team-Pro' : 'Spieler-Pro');
+    cell(tr, `${c.usedCount || 0}/${c.maxUses}`); cell(tr, c.expiresAt ? fmtDate(c.expiresAt) : 'unbegrenzt'); cell(tr, c.note);
+    const td = cell(tr, '');
+    if ((c.usedCount || 0) < c.maxUses && !c.disabled) {
+      btn(td, 'Sperren', 'danger', async () => { await updateDoc(doc(db, 'promoCodes', d.id), { maxUses: c.usedCount || 0, disabled: true }).catch(fail('codeMsg')); loadCodes(); });
+    }
+    body.appendChild(tr);
+  }
+}
+function randomCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const bytes = crypto.getRandomValues(new Uint8Array(8));
+  return 'AK-' + Array.from(bytes, (b) => chars[b % chars.length]).join('');
+}
+$('codeForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const code = ($('codeName').value.trim() || randomCode()).toUpperCase().replace(/\s+/g, '');
+  if (!/^[A-Z0-9-]{4,32}$/.test(code)) return say('codeMsg', 'Code: 4 bis 32 Zeichen, nur A-Z, 0-9 und Bindestrich.');
+  const ref = doc(db, 'promoCodes', code);
+  if ((await getDoc(ref)).exists()) return say('codeMsg', `Code ${code} gibt es schon.`);
+  const days = parseInt($('codeDays').value, 10);
+  await setDoc(ref, {
+    product: $('codeProduct').value, maxUses: Math.max(1, parseInt($('codeUses').value, 10) || 1), usedCount: 0,
+    expiresAt: days > 0 ? Timestamp.fromMillis(Date.now() + days * 86400000) : null,
+    note: $('codeNote').value.trim(), createdAt: serverTimestamp(),
+  }).then(() => { say('codeMsg', `Code ${code} angelegt.`); $('codeForm').reset(); loadCodes(); }, fail('codeMsg'));
+};
+
+// ---------------------------------------------------------------- Meldungen
+async function loadReports() {
+  const body = $('reportsTable').querySelector('tbody'); body.textContent = '';
+  const snap = await getDocs(query(collection(db, 'reports'), orderBy('createdAt', 'desc'))).catch(fail('reportMsg'));
+  if (!snap) return;
+  if (snap.empty) say('reportMsg', 'Keine offenen Meldungen.');
+  for (const d of snap.docs) {
+    const r = d.data(); const tr = document.createElement('tr');
+    cell(tr, fmtDate(r.createdAt)); cell(tr, r.reason);
+    const content = cell(tr, '…');
+    const target = await getDoc(doc(db, r.targetPath)).catch(() => null);
+    const t = target && target.exists() ? target.data() : null;
+    content.textContent = t ? `${t.authorCallsign || ''}: ${(t.title ? t.title + ' – ' : '') + (t.body || '').slice(0, 200)}` : '(schon gelöscht)';
+    const td = cell(tr, '');
+    if (t) btn(td, 'Inhalt löschen', 'danger', () => removeContent(r.targetPath, d.id));
+    btn(td, 'Erledigt', 'ghost', async () => { await deleteDoc(doc(db, 'reports', d.id)).catch(fail('reportMsg')); loadReports(); });
+    body.appendChild(tr);
+  }
+}
+async function removeContent(path, reportId) {
+  if (!confirm('Inhalt endgültig löschen?')) return;
+  const parts = path.split('/');
+  const batch = writeBatch(db);
+  batch.delete(doc(db, path));
+  if (parts.length === 4) {
+    // Antwort: Zähler des Themas mitführen (siehe firestore.rules).
+    batch.update(doc(db, parts[0], parts[1]), { replyCount: increment(-1), lastPostId: parts[3] });
+  }
+  batch.delete(doc(db, 'reports', reportId));
+  await batch.commit().then(() => say('reportMsg', 'Gelöscht.'), fail('reportMsg'));
+  loadReports();
+}
+</script>
+</body>
+</html>
