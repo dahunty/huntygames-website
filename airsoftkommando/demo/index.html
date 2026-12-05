@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Airsoft Kommando Demo</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a product preview for the owner
+   IDEA the real phone app, in its own tactical night theme, with the test team loaded
+   PICTURE the phone itself, fully clickable
+   COLOUR night olive ground, signal lime, amber for limits, red for danger
+   TYPE Barlow Condensed for the page title, Roboto inside the app (Material)
+   LAYOUT laptop: short intro left, phone right; phone width: the app fills the screen */
+:root{color-scheme:dark;--bg:#0b0e0a;--surf:#151a13;--high:#1f261c;--line:#3a4535;--sig:#c8ff2e;--amb:#ffb020;--red:#ff4d4d;--ok:#4cd964;--info:#4fc3f7;--ink:#f2f5ee;--mut:#a9b3a2;--page:#11150f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 Roboto,system-ui,sans-serif;overflow-x:clip}
+.wrap{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,72px);align-items:center;max-width:1180px;margin:0 auto;padding-block:32px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.intro h1{font:800 clamp(40px,5vw,60px)/1.02 "Barlow Condensed",Roboto,sans-serif;letter-spacing:-.01em;margin:0 0 14px}
+.intro h1 span{color:var(--sig)}
+.intro p{color:var(--mut);max-width:34em;margin:0 0 18px}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:440px}
+.jump button{all:unset;cursor:pointer;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-weight:500}
+.jump button:hover,.jump button:focus-visible{border-color:var(--sig)}
+.jump small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+.note{margin-top:18px;font-size:14px;color:var(--mut);max-width:34em}
+.note b{color:var(--amb);font-weight:500}
+.phone{width:390px;height:800px;border-radius:44px;background:#000;padding:12px;box-shadow:0 0 0 2px #2b3327}
+.screen{position:relative;height:100%;border-radius:34px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.status{display:flex;justify-content:space-between;padding:10px 22px 4px;font-size:13px;font-weight:500}
+.bar{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 16px;min-height:52px}
+.bar h2{flex:1;margin:0;font-size:20px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border-radius:20px;color:var(--ink)}
+.ib:hover{background:var(--high)}
+.ib svg{width:22px;height:22px;fill:currentColor}
+.body{flex:1;overflow-y:auto;padding:4px 14px 90px}
+.nav{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:#121710;border-top:1px solid var(--line);padding:8px 0 14px}
+.nav button{all:unset;cursor:pointer;display:grid;justify-items:center;gap:2px;font-size:12px;color:var(--mut)}
+.nav i{display:grid;place-items:center;width:56px;height:30px;border-radius:15px}
+.nav svg{width:22px;height:22px;fill:currentColor}
+.nav button.on{color:var(--ink)}
+.nav button.on i{background:#3b4a16;color:var(--sig)}
+.card{background:var(--surf);border-radius:12px;padding:12px;margin:8px 0}
+.row{display:flex;align-items:center;gap:10px}
+.grow{flex:1}
+.av{width:40px;height:40px;border-radius:20px;display:grid;place-items:center;font-weight:700;background:var(--high);color:var(--sig);flex:none}
+.badge{display:inline-block;border:1.5px solid currentColor;border-radius:4px;padding:1px 7px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.mut{color:var(--mut)}
+.small{font-size:13px}
+.sec{color:var(--mut);font-size:13px;font-weight:700;margin:16px 2px 4px;text-transform:none}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--sig);color:#111;border-radius:20px;padding:9px 16px;font-weight:700;font-size:14px}
+.btn{box-sizing:border-box}
+.btn.ghost{background:transparent;color:var(--sig);border:1px solid var(--line)}
+.btn:focus-visible,.chip:focus-visible,.ib:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.warn{border:1px solid var(--amb);background:#2a2210}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px}
+.chip{all:unset;cursor:pointer;white-space:nowrap;border:1px solid var(--line);border-radius:8px;padding:5px 11px;font-size:13px}
+.chip.on{background:#3b4a16;border-color:#3b4a16;color:var(--sig)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.seg button{all:unset;cursor:pointer;text-align:center;padding:8px 4px;font-size:14px;font-weight:500}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:#3b4a16;color:var(--sig)}
+.meter{height:10px;border-radius:5px;background:var(--high);position:relative;margin:10px 0 4px;overflow:hidden}
+.meter b{position:absolute;inset:0 auto 0 0;border-radius:5px}
+.big{font-size:44px;font-weight:900;line-height:1.05;letter-spacing:-.02em}
+input[type=range]{width:100%;accent-color:var(--sig);height:28px}
+input[type=text]{width:100%;font:16px Roboto,sans-serif;background:var(--high);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;text-transform:uppercase}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:13px}
+.cal div{padding:6px 0;border-radius:8px;position:relative}
+.cal .h{color:var(--mut);font-weight:700}
+.cal .ev{background:#3b4a16;color:var(--sig);font-weight:700}
+.cal .today{outline:1px solid var(--sig)}
+.ad{border:1px solid var(--line);border-radius:12px;aspect-ratio:4/1;background:linear-gradient(90deg,var(--high),var(--surf));display:flex;align-items:center;gap:12px;padding:0 14px;position:relative;margin:8px 0}
+.ad em{position:absolute;right:6px;top:6px;font-style:normal;font-size:10px;font-weight:700;color:var(--mut);background:#000c;border-radius:4px;padding:1px 6px}
+.ad strong{font-size:18px;font-weight:900}
+.toast{position:absolute;left:14px;right:14px;bottom:84px;background:#e9efe4;color:#111;border-radius:8px;padding:12px 14px;font-size:14px;transition:opacity .2s}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:2px;background:var(--surf)}
+.tile span{font-size:22px}.tile small{color:var(--mut);font-size:12px}
+.qr{display:grid;grid-template-columns:repeat(21,1fr);width:180px;height:180px;margin:14px auto 8px;background:#fff;padding:10px;border-radius:8px}
+.qr i{display:block}.qr i.on{background:#111}
+.pollopt{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;gap:8px;border:1px solid var(--line);border-radius:8px;padding:9px 10px;margin:6px 0;overflow:hidden;width:100%}
+.pollopt i{position:absolute;inset:0 auto 0 0;background:#ffffff14;pointer-events:none}
+.pollopt.on{border-color:var(--sig)}.pollopt[disabled]{cursor:default}
+.chk{all:unset;cursor:pointer;font-size:13px;border:1px solid var(--line);border-radius:14px;padding:3px 10px;color:var(--mut)}
+.chk.on{color:var(--ok);border-color:var(--ok)}
+.vbtn{all:unset;cursor:pointer;flex:1;text-align:center;border:1px solid var(--line);border-radius:8px;padding:9px 2px;font-size:14px;font-weight:500}
+.vbtn.on{background:var(--sig);color:#111;border-color:var(--sig)}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr);padding-block:16px}.intro p{margin-bottom:12px}.jump{display:none}.phone{margin:0 auto}}
+@media(max-width:440px){.wrap{padding:0;gap:0}.intro{padding:16px max(16px,env(safe-area-inset-left,0px)) 8px}.intro h1{font-size:34px}.note{display:none}.phone{width:100%;height:calc(100svh - 120px);min-height:620px;border-radius:0;padding:0;box-shadow:none}.screen{border-radius:0}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <section class="intro">
+    <p class="note" style="margin:0 0 8px"><a href="/airsoftkommando/" style="color:var(--sig)">← Zurück zu Airsoft Kommando</a></p>
+    <h1>Airsoft <span>Kommando</span></h1>
+    <p>Klickbare Vorschau der App mit dem Beispielteam Wolfsrudel [WR]. Du bist als <b>Falke</b> (Admin) angemeldet. Alles ist anklickbar: Zusagen, Briefing, Joule-Rechner, Spielerpass, Umfragen, Vereinskasse, Forum.</p>
+    <div class="jump" id="jump"></div>
+    <p class="note"><b>Nur eine Vorschau:</b> nachgebaut im Browser mit Beispieldaten, nichts wird gespeichert oder verschickt. Die echte App läuft auf dem Handy mit Firebase.</p>
+  </section>
+  <div class="phone"><div class="screen" id="screen">
+    <div class="status"><span id="clock">9:41</span><span>5G ▮▮▮ 87 %</span></div>
+    <div class="bar" id="bar"></div>
+    <div class="body" id="body"></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="toast" id="toast" hidden></div>
+  </div></div>
+</div>
+
+<script>
+{
+const I={
+  team:'M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z',
+  event:'M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-2 .9-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z',
+  cal:'M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM7 12h5v5H7z',
+  speed:'M20.38 8.57l-1.23 1.85a8 8 0 0 1-.22 7.58H5.07A8 8 0 0 1 15.58 6.85l1.85-1.23A10 10 0 0 0 3.35 19a2 2 0 0 0 1.72 1h13.85a2 2 0 0 0 1.74-1 10 10 0 0 0-.27-10.44zm-9.79 6.84a2 2 0 0 0 2.83 0l5.66-8.49-8.49 5.66a2 2 0 0 0 0 2.83z',
+  forum:'M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z',
+  gear:'M19.14 12.94a7.07 7.07 0 0 0 0-1.88l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7 7 0 0 0-1.62-.94l-.36-2.54A.48.48 0 0 0 13.93 2h-3.84a.48.48 0 0 0-.48.41l-.36 2.54a7.3 7.3 0 0 0-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.73 8.47a.48.48 0 0 0 .12.61l2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.25.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54a7 7 0 0 0 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.48.48 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z',
+  qr:'M3 11h8V3H3v8zm2-6h4v4H5V5zm8-2v8h8V3h-8zm6 6h-4V5h4v4zM3 21h8v-8H3v8zm2-6h4v4H5v-4zm13 4h2v2h-2zm-5-6h2v2h-2zm2 2h2v2h-2zm-2 2h2v2h-2zm2 2h2v2h-2zm2-2h2v2h-2zm0-4h2v2h-2zm2 2h2v2h-2z',
+  back:'M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z',
+  add:'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z'
+};
+const ic=(n)=>`<svg viewBox="0 0 24 24"><path d="${I[n]}"/></svg>`;
+const $=(id)=>document.getElementById(id);
+const C={cqb:'#4cd964',assault:'#4cd964',dmr:'#ffb020',sniper:'#ffb020',over:'#ff4d4d'};
+const LBL={cqb:'CQB',assault:'Sturm',dmr:'DMR',sniper:'Sniper',over:'Über Feldlimit'};
+const LIMITS={cqb:1.0,assault:1.5,dmr:2.3,sniper:3.3,dmrMed:20,sniperMed:30};
+
+const today=new Date();today.setHours(0,0,0,0);
+const day=(n,h,m=0)=>{const d=new Date(today);d.setDate(d.getDate()+n);d.setHours(h,m);return d};
+const fDate=(d)=>d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'});
+const fTime=(d)=>d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+const eur=(v)=>v.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+const num=(v,d=2)=>v.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const J=(g,v)=>0.5*(g/1000)*v*v;
+const cls=(j,l=LIMITS)=>j<=l.cqb?'cqb':j<=l.assault?'assault':j<=l.dmr?'dmr':j<=l.sniper?'sniper':'over';
+
+const S={tab:'team',view:null,forumCat:'all',unit:'ms',bb:0.25,v:95,calMonth:new Date(today.getFullYear(),today.getMonth(),1)};
+const members=[
+  {n:'Falke',role:'Admin',st:'Aktiv',c:'var(--ok)',sub:'DMR · G3 & MP5',me:true,lead:true},
+  {n:'Bison',role:'Orga',st:'Aktiv',c:'var(--ok)',sub:'DMR · SVD',lead:true},
+  {n:'Viper',role:'Mitglied',st:'Aktiv',c:'var(--ok)',sub:'Sturm · AK'},
+  {n:'Kodiak',role:'Mitglied',st:'Aktiv',c:'var(--ok)',sub:'DMR · HK417'},
+  {n:'Echo',role:'Mitglied',st:'Aktiv',c:'var(--ok)',sub:'Sturm · M4'}
+];
+const events=[
+  {id:'nacht',t:'Nachtspiel Wolfsgrund',f:'Camp Wolfsgrund',loc:'Waldweg 1, 12345 Musterstadt',d:day(10,18),m:day(10,16,30),fee:25,lim:{cqb:1.0,assault:1.5,dmr:2.3,sniper:3.0,dmrMed:20,sniperMed:30},field:true,
+   rsvp:{Falke:'going',Bison:'going',Viper:'maybe',Kodiak:'going',Echo:'going'},squads:{Alpha:['Falke','Echo'],Bravo:['Bison','Kodiak']},paid:['Falke','Bison']},
+  {id:'cqb',t:'CQB-Training Halle',f:'Halle 7',loc:'Industriestraße 7, 12345 Musterstadt',d:day(24,10),m:day(24,9),fee:15,lim:{cqb:1.0,assault:1.0,dmr:1.0,sniper:1.0,dmrMed:0,sniperMed:0},field:true,rsvp:{},squads:{Alpha:[]},paid:[]},
+  {id:'sonntag',t:'Sonntagsspiel',f:'Camp Wolfsgrund',loc:'Waldweg 1, 12345 Musterstadt',d:day(38,10),m:day(38,8,30),fee:20,lim:LIMITS,rsvp:{},squads:{Alpha:[],Bravo:[],Charlie:[]},paid:[]}
+];
+const replicas=[{n:'G3',type:'AEG',g:0.30,v:118},{n:'MP5',type:'AEG',g:0.25,v:90}];
+const teamReplicas=[{o:'Bison',n:'SVD',type:'AEG',g:0.36,v:112},{o:'Viper',n:'AK',type:'AEG',g:0.25,v:98},{o:'Kodiak',n:'HK417',type:'AEG',g:0.30,v:120},{o:'Echo',n:'M4',type:'AEG',g:0.25,v:95}];
+const threads=[
+  {cat:'teams',t:'Wolfsrudel sucht Verstärkung für Nachtspiele',b:'Wir spielen vor allem nachts im Raum Musterstadt. Wer Lust hat: Einladungs-Code WOLF42.',a:'Falke',r:[['Viper','Bin dabei, Nachtsicht wird aufgerüstet!']],ago:'vor 2 Std.'},
+  {cat:'tech',t:'Welche BB-Gewichte nutzt ihr für DMR bei 2,3 J?',b:'Ich bin mit 0,30 g bei 115 m/s. Lohnt sich 0,36 g?',a:'Bison',r:[],ago:'gestern'},
+  {cat:'market',t:'Biete: Tracer-Unit, kaum benutzt',b:'14 mm Gegengewinde, 35 € inkl. Versand. Nur an Volljährige.',a:'Kodiak',r:[['Echo','Noch da?']],ago:'vor 3 Tagen'},
+  {cat:'events',t:'Großevent im Frühjahr – wer fährt mit?',b:'Plane eine Fahrgemeinschaft ab Musterstadt, 3 Plätze frei.',a:'Falke',r:[],ago:'vor 5 Tagen'}
+];
+const polls=[
+  {q:'Welches Wochenende für das Sommer-Event?',o:[['12./13. Juli',3],['19./20. Juli',1],['26./27. Juli',0]],open:true,mine:null,who:'von Bison'},
+  {q:'Wer bestellt BBs mit (0,30 g, 5 kg)?',o:[['Ich bin dabei',4],['Diesmal nicht',1]],open:false,mine:0,who:'von Falke'}
+];
+const ledger=[{d:'Beiträge November',c:'Einnahme · 5 × 10 €',t:'in',v:50},{d:'Feldmiete Halle 7',c:'Ausgabe',t:'out',v:35},{d:'BB-Sammelbestellung',c:'Einnahme',t:'in',v:120},{d:'BBs 25 kg',c:'Ausgabe',t:'out',v:112.5}];
+const dues=new Set(['Falke','Bison','Kodiak']);
+const att=[['Falke',11],['Bison',10],['Kodiak',8],['Echo',6],['Viper',4]];
+function briefing(){return `<div class="sec">Briefing</div><div class="card small"><div><b>Treffpunkt:</b> Parkplatz Nord, Tor 2 · <span style="color:var(--sig)">Karte öffnen</span></div><div><b>Funk:</b> Kanal 3 (Alpha), Kanal 5 (Bravo)</div><div><b>Codewörter:</b> „Regen“ = Rückzug, „Sonne“ = Angriff</div><div class="mut" style="margin-top:6px">Packliste (hakst du für dich ab):</div>${pack.map((p,i)=>`<label class="row" style="padding:3px 0;cursor:pointer"><input type="checkbox" data-a="pack" data-v="${i}" ${p[1]?'checked':''}> ${p[0]}</label>`).join('')}</div>`}
+const pack=[['Schutzbrille (Vollschutz)',true],['Rotlicht-Taschenlampe',false],['Akkus geladen',false],['BBs 0,30 g',true]];
+function qr(){let h='';const n=21;let x=2463534242;for(let i=0;i<n*n;i++){const r=Math.floor(i/n),c=i%n;const f=(r<7&&c<7)||(r<7&&c>=n-7)||(r>=n-7&&c<7);let on;if(f){const rr=r>=n-7?r-(n-7):r,cc=c>=n-7?c-(n-7):c;on=rr===0||rr===6||cc===0||cc===6||(rr>=2&&rr<=4&&cc>=2&&cc<=4)}else{x^=x<<13;x^=x>>>17;x^=x<<5;on=(x>>>0)%2===0}h+=`<i${on?' class="on"':''}></i>`}return h}
+const CATS={all:'Alle',general:'Allgemein',market:'Marktplatz',events:'Spieltage',teams:'Teamsuche',tech:'Technik'};
+
+let toastT;
+const toast=(msg)=>{const t=$('toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},2600)};
+const bar=(title,{back=false,actions=''}={})=>{$('bar').innerHTML=(back?`<button class="ib" data-a="back" aria-label="Zurück">${ic('back')}</button>`:'')+`<h2>${title}</h2>`+actions};
+const ad=(name,slot)=>`<div class="ad" role="img" aria-label="Anzeige: ${name}"><em>Anzeige</em><svg viewBox="0 0 24 24" width="32" height="32" fill="var(--sig)"><path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"/></svg><div><strong>${name}</strong><div class="mut small">Beispiel-Banner. Mit Pro werbefrei.</div></div></div>`;
+
+function counts(e){const v=Object.values(e.rsvp);return{go:v.filter(x=>x==='going').length,open:5-v.length+v.filter(x=>x==='maybe').length}}
+
+const views={
+  team(){
+    bar('[WR] Mein Trupp',{actions:`<button class="ib" data-a="invite" aria-label="Einladen">${ic('qr')}</button><button class="ib" data-a="settings" aria-label="Einstellungen">${ic('gear')}</button>`});
+    const row=(m)=>`<div class="card row"><div class="av">${m.n[0].toUpperCase()}</div><div class="grow"><div style="font-weight:700">${m.n}${m.me?' (du)':''}</div><div class="mut small">${m.role} · ${m.sub}</div></div><span class="badge" style="color:${m.c}">${m.st}</span></div>`;
+    return `<div class="card"><div class="row"><div class="av" style="width:52px;height:52px;font-size:18px">WR</div><div class="grow"><div style="font-size:20px;font-weight:800">Wolfsrudel</div><div class="mut small">5 Mitglieder · Tag [WR]</div></div></div></div>
+    <div class="sec">Führung (2)</div>${members.filter(m=>m.lead).map(row).join('')}
+    <div class="sec">Mitglieder (3)</div>${members.filter(m=>!m.lead&&!m.guest).map(row).join('')}
+    <div class="sec">Verein</div><div class="tiles">${[['pass','🪪','Spielerpass','Free'],['polls','🗳️','Umfragen','1 offen Free'],['treasury','💶','Vereinskasse','Team-Pro'],['attendance','📊','Anwesenheit','Team-Pro']].map(([k,e,l,t])=>`<button class="tile" data-a="club" data-v="${k}"><span>${e}</span><b>${l}</b><small>${t}</small></button>`).join('')}</div>
+    ${ad('Partner-Anzeige')}`;
+  },
+  events(){
+    bar('Spieltage');
+    return events.map(e=>{const c=counts(e);return `<div class="card" data-a="event" data-id="${e.id}" style="cursor:pointer"><div class="row"><div class="grow"><div style="font-weight:800;font-size:17px">${e.t}</div><div class="mut small">${fDate(e.d)} · ${e.f}</div></div><span class="badge" style="color:var(--sig)">${eur(e.fee)}</span></div><div class="row small" style="margin-top:8px"><span style="color:var(--ok);font-weight:700">${c.go} Zusagen</span><span class="mut">/ ${c.open} offen</span><span class="grow"></span><span class="mut">Treffpunkt ${fTime(e.m)}</span></div></div>`}).join('')+`<p class="mut small" style="margin:12px 4px">Neue Spieltage legen Admins und Orgas über den Plus-Knopf an. Das Team bekommt eine Push-Mitteilung.</p>`;
+  },
+  event(){
+    const e=events.find(x=>x.id===S.view.id);const c=counts(e);const mine=e.rsvp.Falke;
+    bar(e.t,{back:true});
+    const chrono=replicas.map(r=>{const j=J(r.g,r.v);const k=cls(j,e.lim);const med=k==='dmr'?e.lim.dmrMed:k==='sniper'?e.lim.sniperMed:0;const ok=k!=='over';return `<div class="row" style="padding:6px 0"><div class="grow"><div style="font-weight:700">${r.n}</div><div class="mut small">${num(j)} J · ${r.v} m/s · ${num(r.g)} g</div></div><div class="small" style="color:${C[k]};font-weight:700;text-align:right">${ok?`OK als ${LBL[k]}${med?`, MED ${med} m`:''}`:'Nicht zugelassen'}</div></div>`}).join('');
+    const paid=e.paid.length,total=Object.values(e.rsvp).filter(x=>x==='going').length;
+    return `<div class="card"><div class="mut small">${fDate(e.d)}</div><div style="font-size:22px;font-weight:800">${e.f}</div><div class="mut small">${e.loc}</div><div class="row" style="margin-top:10px;gap:18px"><div><div class="mut small">Treffpunkt</div><b>${fTime(e.m)}</b></div><div><div class="mut small">Spielbeginn</div><b>${fTime(e.d)}</b></div><div><div class="mut small">Startgeld</div><b>${eur(e.fee)}</b></div></div></div>
+    <div class="sec">Meine Zusage</div><div class="row" style="gap:6px">${[['going','Dabei'],['maybe','Vielleicht'],['declined','Absage']].map(([k,l])=>`<button class="vbtn ${mine===k?'on':''}" data-a="rsvp" data-v="${k}">${l}</button>`).join('')}</div>
+    <div class="mut small" style="margin:6px 2px">${c.go} Zusagen / ${c.open} offen</div>
+    ${e.id==='nacht'?`<div class="sec">Fahrgemeinschaften</div><div class="card"><div class="small" style="color:var(--sig);font-weight:700">3 freie Plätze · 2 suchen eine Mitfahrt</div><div class="row" style="margin-top:8px"><div class="grow">Falke (du)</div><span class="mut small">fährt · 3 frei</span></div><div class="row"><div class="grow">Viper</div><span class="mut small">sucht</span></div><div class="row"><div class="grow">Echo</div><span class="mut small">sucht</span></div></div>`:''}
+    ${e.id==='nacht'?briefing():''}
+    <div class="sec">Chrono-Check</div><div class="card"><div class="mut small">${e.field?'Limits des Spielfelds (von der Orga hinterlegt)':'Keine Feldlimits hinterlegt, Vorlage: Deutschland'}</div><div style="font-weight:700;margin:2px 0 6px">Sturm ≤ ${num(e.lim.assault)} J · DMR ≤ ${num(e.lim.dmr)} J · Sniper ≤ ${num(e.lim.sniper)} J</div>${chrono}</div>
+    <div class="sec">Squads</div><div class="card">${Object.entries(e.squads).map(([s,m])=>`<div class="row" style="padding:3px 0"><span class="badge" style="color:var(--info)">${s}</span><span class="small">${m.join(', ')||'<span class="mut">noch leer</span>'}</span></div>`).join('')}</div>
+    <div class="sec">Kasse</div><div class="card"><div style="font-weight:700">${paid} / ${total} bezahlt · ${eur(paid*e.fee)} von ${eur(total*e.fee)}</div><div class="meter"><b style="width:${total?paid/total*100:0}%;background:var(--ok)"></b></div><div class="mut small">${e.paid.includes('Falke')?'Dein Startgeld ist bezahlt.':'Dein Startgeld ist offen.'} Ein Admin hakt Zahlungen ab.</div></div>
+    <button class="btn ghost" style="margin-top:12px;width:100%" data-a="calexport">Zum Kalender hinzufügen</button>`;
+  },
+  calendar(){
+    bar('Kalender');
+    const m=S.calMonth,y=m.getFullYear(),mo=m.getMonth();const first=(new Date(y,mo,1).getDay()+6)%7;const days=new Date(y,mo+1,0).getDate();
+    const evs=events.filter(e=>e.d.getFullYear()===y&&e.d.getMonth()===mo);
+    let cells=['Mo','Di','Mi','Do','Fr','Sa','So'].map(d=>`<div class="h">${d}</div>`).join('')+'<div></div>'.repeat(first);
+    for(let d=1;d<=days;d++){const isEv=evs.some(e=>e.d.getDate()===d);const isT=today.getFullYear()===y&&today.getMonth()===mo&&today.getDate()===d;cells+=`<div class="${isEv?'ev':''} ${isT?'today':''}">${d}</div>`}
+    return `<div class="row" style="margin:4px 0 10px"><button class="ib" data-a="calprev" aria-label="Voriger Monat">‹</button><div class="grow" style="text-align:center;font-weight:800;font-size:18px">${m.toLocaleDateString('de-DE',{month:'long',year:'numeric'})}</div><button class="ib" data-a="calnext" aria-label="Nächster Monat">›</button></div><div class="card"><div class="cal">${cells}</div></div>
+    <div class="sec">Spieltage in diesem Monat</div>${evs.length?evs.map(e=>`<div class="card row" data-a="event" data-id="${e.id}" style="cursor:pointer"><div class="av" style="background:#3b4a16">${e.d.getDate()}</div><div class="grow"><b>${e.t}</b><div class="mut small">${fTime(e.d)} · ${e.f}</div></div></div>`).join(''):'<p class="mut small">Keine Spieltage in diesem Monat.</p>'}
+    <button class="btn ghost" style="width:100%;margin-top:8px" data-a="calexport">Monat exportieren (.ics)</button>`;
+  },
+  arsenal(){
+    bar('Arsenal & Joule-Rechner');
+    const v=S.v,j=J(S.bb,v),k=cls(j),fps=v*3.28084,shown=S.unit==='ms'?`${Math.round(v)} m/s`:`${Math.round(fps)} FPS`;
+    const med=k==='dmr'?LIMITS.dmrMed:k==='sniper'?LIMITS.sniperMed:0;
+    return `<div class="card"><div class="row"><div class="grow"><div class="big" style="color:${C[k]}">${num(j)} J</div><div class="mut small">${num(S.bb)} g · ${shown}${S.unit==='fps'?` · ${Math.round(v)} m/s`:''}</div></div><span class="badge" style="color:${C[k]}">${LBL[k]}</span></div>
+      <div class="meter"><b style="width:${Math.min(100,j/4*100)}%;background:${C[k]}"></b></div>
+      <div class="small" style="color:${C[k]}">${k==='over'?'Über dem Feldlimit. Replika runter tunen.':med?`Mindestabstand ${med} m`:'Kein Mindestabstand'}</div>
+      ${j>0.5?'<div class="mut small" style="margin-top:4px">Über 0,5 J: in Deutschland nur mit F im Fünfeck und ab 18.</div>':''}</div>
+    <div class="sec">BB-Gewicht</div><div class="chips">${[0.20,0.25,0.28,0.30,0.32,0.36,0.40,0.45].map(g=>`<button class="chip ${g===S.bb?'on':''}" data-a="bb" data-v="${g}">${num(g)} g</button>`).join('')}</div>
+    <div class="sec">Mündungsgeschwindigkeit</div><div class="seg" style="grid-template-columns:1fr 1fr;margin-bottom:6px"><button class="${S.unit==='ms'?'on':''}" data-a="unit" data-v="ms">m/s</button><button class="${S.unit==='fps'?'on':''}" data-a="unit" data-v="fps">FPS</button></div>
+    <input type="range" id="vel" min="50" max="170" step="1" value="${v}" aria-label="Geschwindigkeit"><div class="row mut small"><span>${S.unit==='ms'?'50 m/s':'164 FPS'}</span><span class="grow"></span><b style="color:var(--ink)">${shown}</b><span class="grow"></span><span>${S.unit==='ms'?'170 m/s':'558 FPS'}</span></div>
+    <div class="sec">Mein Arsenal</div>${replicas.map(r=>{const jj=J(r.g,r.v),kk=cls(jj);return `<div class="card row"><div class="av" style="border-radius:8px">${r.type[0]}</div><div class="grow"><b>${r.n}</b><div class="mut small">${r.type} · ${num(r.g)} g · ${r.v} m/s</div></div><div style="text-align:right"><b style="color:${C[kk]}">${num(jj)} J</b><div class="small" style="color:${C[kk]}">${LBL[kk]}</div></div></div>`}).join('')}
+    <div class="sec">Team-Arsenal</div>${teamReplicas.map(r=>{const jj=J(r.g,r.v),kk=cls(jj);return `<div class="card row"><div class="av" style="border-radius:8px">${r.o[0].toUpperCase()}</div><div class="grow"><b>${r.n}</b><div class="mut small">${r.o} · ${num(r.g)} g · ${r.v} m/s</div></div><div style="text-align:right"><b style="color:${C[kk]}">${num(jj)} J</b><div class="small" style="color:${C[kk]}">${LBL[kk]}</div></div></div>`}).join('')}
+    <p class="mut small">Beispielwerte für die Demo, echte Werte trägt jeder selbst ein. Gespeichert wird immer in m/s, FPS ist nur Anzeige. Richtwerte, es gelten die Regeln des Spielfelds.</p>`;
+  },
+  forum(){
+    bar('Forum');
+    const list=threads.filter(t=>S.forumCat==='all'||t.cat===S.forumCat);
+    const chips=`<div class="chips"><button class="chip on" tabindex="-1">Meine Sprache</button>${Object.entries(CATS).map(([k,l])=>`<button class="chip ${S.forumCat===k?'on':''}" data-a="cat" data-v="${k}">${l}</button>`).join('')}</div>`;
+    const item=(t)=>`<div class="card" data-a="thread" data-i="${threads.indexOf(t)}" style="cursor:pointer"><div class="row"><span class="badge" style="color:var(--info)">${CATS[t.cat]}</span><span class="badge" style="color:var(--mut)">de</span><span class="grow"></span><span class="mut small">${t.r.length} ${t.r.length===1?"Antwort":"Antworten"}</span></div><div style="font-weight:800;margin-top:6px">${t.t}</div><div class="mut small" style="margin-top:2px">${t.a} · ${t.ago}</div></div>`;
+    return chips+ad('Partner-Anzeige')+(list.length?list.map(item).join(''):'<p class="mut">Hier ist noch nichts los. Starte das erste Thema!</p>')+`<button class="btn" style="width:100%;margin-top:6px" data-a="newthread">${ic('add').replace('<svg','<svg width="18" height="18" fill="#111"')} Neues Thema</button>`;
+  },
+  thread(){
+    const t=threads[S.view.i];bar(CATS[t.cat],{back:true});
+    return `<h3 style="font-size:21px;margin:6px 0 2px">${t.t}</h3><div class="mut small">${t.a} · ${t.ago}</div><p>${t.b}</p><div class="sec">Antworten (${t.r.length})</div>${t.r.length?t.r.map(([a,b])=>`<div class="card"><div class="mut small">${a}</div>${b}</div>`).join(''):'<p class="mut small">Noch keine Antworten.</p>'}<div class="row" style="margin-top:10px"><input type="text" id="reply" placeholder="Antworten …" style="text-transform:none"><button class="btn" data-a="reply">Senden</button></div><p class="mut small">Über ⋮ lassen sich Beiträge melden und Spieler ausblenden.</p>`;
+  },
+  pass(){
+    bar('Spielerpass',{back:true});
+    return `<div class="card" style="text-align:center"><div class="av" style="width:64px;height:64px;font-size:24px;margin:4px auto">F</div><div style="font-size:22px;font-weight:800">Falke</div><div class="mut small">Wolfsrudel [WR] · Admin · DMR</div>
+    <div class="qr" aria-label="QR-Code des Spielerpasses">${qr()}</div>
+    <div class="mut small">Klartext-QR: lesbar mit jeder Handykamera, ohne App.</div></div>
+    <div class="sec">Replikas</div>${replicas.map(r=>{const jj=J(r.g,r.v),kk=cls(jj);return `<div class="card row"><div class="grow"><b>${r.n}</b><div class="mut small">${num(r.g)} g · ${r.v} m/s</div></div><b style="color:${C[kk]}">${num(jj)} J · ${LBL[kk]}</b></div>`}).join('')}
+    <button class="btn" style="width:100%;margin-top:10px" data-a="share">Pass teilen</button>`;
+  },
+  polls(){
+    bar('Umfragen',{back:true});
+    return polls.map((p,pi)=>{const tot=p.o.reduce((a,o)=>a+o[1],0);return `<div class="card"><div class="row"><b class="grow">${p.q}</b><span class="badge" style="color:${p.open?'var(--ok)':'var(--mut)'}">${p.open?'offen':'beendet'}</span></div>${p.o.map(([l,n],oi)=>`<button class="pollopt ${p.mine===oi?'on':''}" ${p.open?`data-a="vote" data-p="${pi}" data-o="${oi}"`:'disabled'}><span class="grow">${l}</span><b>${n}</b><i style="width:${tot?n/tot*100:0}%"></i></button>`).join('')}<div class="mut small">${tot} Stimmen · ${p.who}</div></div>`}).join('')+
+    `<button class="btn ghost" style="width:100%" data-a="newpoll">${ic('add').replace('<svg','<svg width="18" height="18" fill="currentColor"')} Neue Umfrage</button><p class="mut small" style="margin:10px 4px">Kostenlos: eine offene Umfrage gleichzeitig. Mit Team-Pro unbegrenzt. Neue Umfragen kommen per Push ans ganze Team.</p>`;
+  },
+  treasury(){
+    bar('Vereinskasse',{back:true});
+    const bal=ledger.reduce((a,l)=>a+(l.t==='in'?l.v:-l.v),0);
+    return `<div class="card"><div class="mut small">Kassenstand</div><div class="big" style="color:${bal>=0?'var(--ok)':'var(--red)'}">${eur(bal)}</div></div>
+    <div class="sec">Beitrag Dezember (${eur(10)})</div><div class="card">${members.map(m=>`<div class="row" style="padding:4px 0"><span class="grow">${m.n}${m.me?' (du)':''}</span><button class="chk ${dues.has(m.n)?'on':''}" data-a="due" data-v="${m.n}" aria-label="Bezahlt">${dues.has(m.n)?'✓ bezahlt':'offen'}</button></div>`).join('')}<div class="mut small">${dues.size} von ${members.length} bezahlt</div></div>
+    <div class="sec">Buchungen</div>${ledger.map(l=>`<div class="card row"><div class="grow"><b>${l.d}</b><div class="mut small">${l.c}</div></div><b style="color:${l.t==='in'?'var(--ok)':'var(--red)'}">${l.t==='in'?'+':'−'}${eur(l.v)}</b></div>`).join('')}
+    <p class="mut small" style="margin:10px 4px">Team-Pro. Nur Admins und Orgas buchen, alle Mitglieder sehen den Stand.</p>`;
+  },
+  attendance(){
+    bar('Anwesenheit',{back:true});
+    return `<div class="mut small" style="margin:4px 2px 8px">Saison 2026 · 12 vergangene Spieltage</div>`+att.map(([n,x])=>`<div class="card"><div class="row"><b class="grow">${n}</b><span class="small">${x} / 12 · ${Math.round(x/12*100)} %</span></div><div class="meter"><b style="width:${x/12*100}%;background:${x/12>=.66?'var(--ok)':x/12>=.4?'var(--sig)':'var(--red)'}"></b></div></div>`).join('')+`<p class="mut small" style="margin:10px 4px">Team-Pro. Gezählt werden Zusagen zu vergangenen Spieltagen.</p>`;
+  },
+  settings(){
+    bar('Einstellungen',{back:true});
+    return `<div class="sec">Sprache</div><div class="seg"><button class="on">Deutsch</button><button data-a="lang">English</button><button data-a="lang">Nederlands</button></div>
+    <div class="sec">Geschwindigkeit anzeigen in</div><div class="seg" style="grid-template-columns:1fr 1fr"><button class="${S.unit==='ms'?'on':''}" data-a="unit" data-v="ms">m/s</button><button class="${S.unit==='fps'?'on':''}" data-a="unit" data-v="fps">FPS</button></div>
+    <div class="sec">Joule-Limits (Vorlage)</div><div class="card small">Deutschland · CQB ≤ 1,00 J · Sturm ≤ 1,50 J · DMR ≤ 2,30 J (MED 20 m) · Sniper ≤ 3,30 J (MED 30 m)</div>
+    <div class="sec">Konto</div><div class="card" data-a="delete" style="cursor:pointer"><b style="color:var(--red)">Konto löschen</b><div class="mut small">Löscht Profil, Replikas, Fotos, Zusagen und Forum-Beiträge endgültig.</div></div>`;
+  }
+};
+
+const tabs=[['team','Trupp','team'],['events','Spieltage','event'],['calendar','Kalender','cal'],['arsenal','Arsenal','speed'],['forum','Forum','forum']];
+function render(){
+  const name=S.view?S.view.name:S.tab;
+  $('body').innerHTML=views[name]();$('body').scrollTop=0;
+  $('nav').innerHTML=tabs.map(([k,l,i])=>`<button class="${S.tab===k?'on':''}" data-tab="${k}"><i>${ic(i)}</i>${l}</button>`).join('');
+  const vel=$('vel');if(vel){vel.oninput=()=>{S.v=+vel.value;const y=$('body').scrollTop;$('body').innerHTML=views.arsenal();$('body').scrollTop=y;const nv=$('vel');nv.focus();nv.oninput=vel.oninput}}
+}
+const open=(tab,view=null)=>{S.tab=tab;S.view=view;render()};
+$('jump').innerHTML=[['team','Trupp','Mitglieder und Verein'],['event','Spieltag','Zusage, Briefing, Chrono-Check'],['pass','Spielerpass','QR-Code mit Replikas'],['polls','Umfragen','abstimmen im Team'],['treasury','Vereinskasse','Beiträge abhaken'],['attendance','Anwesenheit','Saison-Statistik'],['arsenal','Arsenal','Joule-Rechner, Team-Waffen'],['forum','Forum','mit Werbe-Bannern'],['calendar','Kalender','Monatsansicht, Export'],['settings','Einstellungen','Sprache, Einheit, Konto']].map(([k,l,s])=>`<button data-j="${k}">${l}<small>${s}</small></button>`).join('');
+$('jump').onclick=(ev)=>{const b=ev.target.closest('[data-j]');if(!b)return;const k=b.dataset.j;if(k==='event')open('events',{name:'event',id:'nacht'});else if(k==='settings'||['pass','polls','treasury','attendance'].includes(k))open('team',{name:k});else open(k)};
+$('nav').onclick=(ev)=>{const b=ev.target.closest('[data-tab]');if(b)open(b.dataset.tab)};
+$('screen').onclick=(ev)=>{
+  const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='back'){S.view=null;render()}
+  else if(a==='settings')open(S.tab,{name:'settings'});
+  else if(a==='event')open(S.tab==='calendar'?'calendar':'events',{name:'event',id:b.dataset.id});
+  else if(a==='thread')open('forum',{name:'thread',i:+b.dataset.i});
+  else if(a==='rsvp'){events.find(e=>e.id===S.view.id).rsvp.Falke=b.dataset.v;render();toast('Zusage gespeichert – auch ohne Netz, wird später synchronisiert.')}
+  else if(a==='club')open('team',{name:b.dataset.v});
+  else if(a==='share')toast('In der App: Teilen per Messenger oder QR am Feld vorzeigen.');
+  else if(a==='vote'){const p=polls[+b.dataset.p];const o=+b.dataset.o;if(p.mine!==null)p.o[p.mine][1]--;p.mine=o;p.o[o][1]++;render();toast('Stimme gespeichert.')}
+  else if(a==='newpoll')toast('Kostenlos ist eine Umfrage gleichzeitig offen. Mit Team-Pro unbegrenzt.');
+  else if(a==='due'){const n=b.dataset.v;dues.has(n)?dues.delete(n):dues.add(n);render()}
+  else if(a==='pack'){pack[+b.dataset.v][1]=b.checked;return}
+  else if(a==='bb'){S.bb=+b.dataset.v;render()}
+  else if(a==='unit'){S.unit=b.dataset.v;render()}
+  else if(a==='cat'){S.forumCat=b.dataset.v;render()}
+  else if(a==='calprev'||a==='calnext'){S.calMonth=new Date(S.calMonth.getFullYear(),S.calMonth.getMonth()+(a==='calnext'?1:-1),1);render()}
+  else if(a==='calexport')toast('In der App: Google Kalender oder .ics für Apple/Outlook.');
+  else if(a==='invite')toast('Einladungs-Code WOLF42 – in der App mit QR-Code zum Teilen.');
+  else if(a==='newthread')toast('In der App: Kategorie, Titel und Text eingeben, dann veröffentlichen.');
+  else if(a==='reply'){const r=$('reply');const txt=r.value.trim();if(!txt)return;threads[S.view.i].r.push(['Falke',txt.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')]);render()}
+  else if(a==='lang')toast('Englisch und Niederländisch gibt es in der echten App. Die Vorschau ist nur auf Deutsch.');
+  else if(a==='delete')toast('In der App: Bestätigung durch Eintippen von LÖSCHEN, dann wird alles gelöscht.');
+};
+const tick=()=>{$('clock').textContent=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})};tick();setInterval(tick,30000);
+render();
+}
+</script>
+
+</body>
+</html>
