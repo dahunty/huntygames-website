@@ -57,3 +57,11 @@ footer a{color:var(--mut)}
 .xmassec .phones img{width:60%;max-width:260px;margin-top:0}
 .btn.ghost.xmas{border-color:#d8402e;color:#ffd0c0}
 @media (max-width:760px){.xmaswrap{grid-template-columns:1fr}}
+
+/* Severed Front */
+.sfkopf{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;margin-bottom:26px}
+.sfkopf p{color:var(--mut);font-size:18px;margin:0 0 .7em;max-width:40em}
+.breit{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.breit img{width:100%;border-radius:14px;border:1px solid var(--line)}
+@media (max-width:760px){.sfkopf{grid-template-columns:1fr}.sfkopf img{width:180px}.breit{grid-template-columns:1fr}}
+#severedfront,#spiele{scroll-margin-top:60px}
