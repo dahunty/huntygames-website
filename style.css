@@ -65,3 +65,26 @@ footer a{color:var(--mut)}
 .breit img{width:100%;border-radius:14px;border:1px solid var(--line)}
 @media (max-width:760px){.sfkopf{grid-template-columns:1fr}.sfkopf img{width:180px}.breit{grid-template-columns:1fr}}
 #severedfront,#spiele{scroll-margin-top:60px}
+
+.ytreihe{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:0 0 26px}
+.yt{position:relative;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:14px;background:#0b0d08 center/cover;color:var(--tx);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:inset 0 0 0 999px rgba(10,13,7,.55);padding:12px}
+.yt.hoch{aspect-ratio:9/16}.yt b{font-size:38px;color:var(--acc);line-height:1}.yt span{font-family:"Barlow",system-ui;font-weight:800;font-size:19px}.yt small{color:#d5d2bf;font-size:13px}
+.yt:hover{box-shadow:inset 0 0 0 999px rgba(10,13,7,.4)}
+/* Die Welt von Severed Front */
+.welt{padding:0}.welt section{padding:52px 0}
+.weltkopf{min-height:min(74vh,640px);display:flex;align-items:flex-end;background:linear-gradient(180deg,rgba(18,22,13,.15),rgba(18,22,13,.55) 55%,var(--bg)),url(/img/sf/welt-halden-narev.jpg) center/cover;padding:120px 0 44px}
+.weltkopf p{font-size:20px;max-width:36em;margin:0}
+.lauf{max-width:42em;color:#d9d6c4;font-size:18px}
+.zweispalt{display:grid;grid-template-columns:.82fr 1.18fr;gap:36px;align-items:center}
+.zweispalt img,.weltbild{width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+.weltbild{margin:26px 0 0}
+.land{border-left:4px solid var(--c);padding:2px 0 2px 18px;margin:0 0 22px}.land h3{color:var(--tx);margin-bottom:.25em}.land p{margin:0;color:var(--mut)}
+.jahre{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.jahre li{position:relative;padding:0 0 26px 28px;max-width:44em}.jahre li:before{content:"";position:absolute;left:-7px;top:.55em;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.jahre b{font-family:"Black Ops One",system-ui;font-weight:400;color:var(--acc);font-size:21px;display:block}
+.seiten{display:grid;grid-template-columns:1fr 1fr;gap:22px}.seiten .card img{width:100%;border-radius:8px;margin-bottom:14px;display:block}
+.klein{color:var(--mut);font-size:14px}
+@media (max-width:760px){.zweispalt,.seiten{grid-template-columns:1fr}.weltkopf{min-height:52vh}}
+.weltkopf>.wrap{width:100%}
+.doc h1,.doc h2,.doc p,.doc li{overflow-wrap:anywhere;hyphens:auto}
+.doc h1{font-size:clamp(26px,7vw,34px)}
